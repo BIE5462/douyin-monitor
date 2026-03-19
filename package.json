@@ -1,0 +1,87 @@
+{
+  "name": "douyin-auto-reply-client",
+  "version": "1.0.0",
+  "description": "抖音多账号自动回复 Windows 客户端",
+  "productName": "Douyin Auto Reply",
+  "author": "OpenAI Codex",
+  "type": "module",
+  "main": "out/main/index.cjs",
+  "scripts": {
+    "dev": "chcp 65001>nul && set ELECTRON_RUN_AS_NODE=&& electron-vite dev",
+    "build": "npm run typecheck && electron-vite build && cross-env ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder",
+    "build:dir": "npm run typecheck && electron-vite build && cross-env ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder --dir",
+    "preview": "chcp 65001>nul && set ELECTRON_RUN_AS_NODE=&& electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts,.tsx",
+    "legacy:test:login": "node src/test-login.js",
+    "legacy:test:session": "node src/test-session.js",
+    "legacy:test:send": "node src/test-send-message.js",
+    "legacy:fetch:messages": "node src/fetch-messages.js",
+    "legacy:send:message": "node src/send-message.js",
+    "install:browsers": "cross-env PLAYWRIGHT_BROWSERS_PATH=0 PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright/ playwright install chromium",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.douyin.auto.reply.client",
+    "productName": "Douyin Auto Reply",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/playwright-core/**"
+    ],
+    "extraMetadata": {
+      "main": "out/main/index.cjs"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.10.0",
+    "@tanstack/react-table": "^8.21.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.39.2",
+    "electron-log": "^5.2.4",
+    "lucide-react": "^0.511.0",
+    "playwright": "^1.52.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.56.1",
+    "recharts": "^2.15.1",
+    "sql.js": "^1.12.0",
+    "tailwind-merge": "^3.3.0",
+    "zod": "^3.24.2",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.20",
+    "cross-env": "^7.0.3",
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^3.1.0",
+    "eslint": "^9.22.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.1"
+  }
+}
